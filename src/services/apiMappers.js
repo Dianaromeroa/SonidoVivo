@@ -14,7 +14,7 @@ export function estadoUi(estado) { return estado === "Preparacion" ? "PreparaciÃ
 export function estadoApi(estado) { return estado === "PreparaciÃ³n" ? "Preparacion" : estado; }
 
 export function pedidoApiAUi(pedido) {
-  return { id: pedido.codigoPedido, apiId: pedido.id, fecha: pedido.fechaPedido, fechaActualizacion: pedido.fechaActualizacion, estado: estadoUi(pedido.estado), total: Number(pedido.total), cliente: usuarioApiAUi(pedido.cliente), items: pedido.items.map((item) => ({ id: item.codigoProducto, apiId: item.productoId, nombre: item.nombreProducto, precio: Number(item.precioUnitario), cantidad: item.cantidad })), historial: pedido.historial.map((evento) => ({ estado: estadoUi(evento.estado), fecha: evento.fecha })) };
+  return { id: pedido.codigoPedido, apiId: pedido.id, fecha: pedido.fechaPedido, fechaActualizacion: pedido.fechaActualizacion, estado: estadoUi(pedido.estado), total: Number(pedido.total), cliente: usuarioApiAUi(pedido.cliente), entrega: pedido.entrega || { nombre: pedido.cliente.nombre, correo: pedido.cliente.email, direccion: pedido.cliente.direccion || "", comuna: pedido.cliente.comuna || "" }, items: pedido.items.map((item) => ({ id: item.codigoProducto, apiId: item.productoId, nombre: item.nombreProducto, precio: Number(item.precioUnitario), cantidad: item.cantidad })), historial: pedido.historial.map((evento) => ({ estado: estadoUi(evento.estado), fecha: evento.fecha })) };
 }
 
 export function mensajeApiAUi(mensaje) {

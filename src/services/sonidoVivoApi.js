@@ -9,10 +9,11 @@ export async function actualizarProducto(producto) { return productoApiAUi(await
 export async function eliminarProducto(apiId) { return api(`/api/productos/${apiId}`, { method: "DELETE" }); }
 export async function listarMisPedidos() { return (await api("/api/pedidos")).map(pedidoApiAUi); }
 export async function listarPedidosGestion() { return (await api("/api/pedidos/gestion")).map(pedidoApiAUi); }
-export async function crearPedido(items) { return pedidoApiAUi(await api("/api/pedidos", { method: "POST", body: JSON.stringify({ items: items.map((item) => ({ productoId: item.apiId, cantidad: item.cantidad })) }) })); }
+export async function crearPedido(items, entrega) { return pedidoApiAUi(await api("/api/pedidos", { method: "POST", body: JSON.stringify({ items: items.map((item) => ({ productoId: item.apiId, cantidad: item.cantidad })), entrega }) })); }
 export async function actualizarEstadoPedido(apiId, estado) { return pedidoApiAUi(await api(`/api/pedidos/${apiId}/estado`, { method: "PUT", body: JSON.stringify({ estado }) })); }
 export async function seguimientoPedido(codigoPedido, correo) { return pedidoApiAUi(await api("/api/pedidos/seguimiento", { method: "POST", token: "", body: JSON.stringify({ codigoPedido, correo }) })); }
 export async function enviarContacto(datos) { return mensajeApiAUi(await api("/api/contacto", { method: "POST", token: "", body: JSON.stringify(datos) })); }
 export async function enviarReparacion(datos) { return mensajeApiAUi(await api("/api/reparaciones", { method: "POST", token: "", body: JSON.stringify(datos) })); }
 export async function listarMensajes() { return (await api("/api/mensajes")).map(mensajeApiAUi); }
+export async function listarMisMensajes() { return (await api("/api/mensajes/mios")).map(mensajeApiAUi); }
 export async function responderMensaje(mensaje, respuesta) { return mensajeApiAUi(await api(`/api/mensajes/${mensaje.tipo}/${mensaje.id}/respuesta`, { method: "PUT", body: JSON.stringify({ respuesta }) })); }

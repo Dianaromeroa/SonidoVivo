@@ -8,7 +8,7 @@ vi.mock("../context/StoreContext.jsx", () => ({
       { id: "GA001", nombre: "Guitarra Folk", categoria: "Guitarras", marca: "Yamaha", modelo: "F310", stock: 8, precio: 129990 },
       { id: "TE001", nombre: "Teclado portátil", categoria: "Teclados", marca: "Casio", modelo: "CT-S1", stock: 0, precio: 249990 },
     ],
-    pedidos: [{ id: "SV-000001", estado: "Confirmado", cliente: { nombre: "Ana", correo: "ana@sonidovivo.cl", direccion: "Calle Marina 123", comuna: "Viña del Mar" }, items: [{ id: "GA001", nombre: "Guitarra Folk", marca: "Yamaha", modelo: "F310", precio: 129990, cantidad: 1 }], total: 129990 }], actualizarEstadoPedido: vi.fn(() => ({ ok: true })),
+    pedidos: [{ id: "SV-000001", estado: "Confirmado", cliente: { nombre: "Ana", correo: "ana@sonidovivo.cl", telefono: "+56 9 1234 5678", direccion: "Perfil antiguo", comuna: "Quilpué" }, entrega: { direccion: "Calle Marina 123", comuna: "Viña del Mar" }, items: [{ id: "GA001", nombre: "Guitarra Folk", marca: "Yamaha", modelo: "F310", precio: 129990, cantidad: 1 }], total: 129990 }], actualizarEstadoPedido: vi.fn(() => ({ ok: true })),
   }),
 }));
 
@@ -27,7 +27,12 @@ describe("Vendedor", () => {
     expect(screen.queryByRole("button", { name: "Avanzar" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Ver detalle" }));
     expect(screen.getByRole("dialog", { name: "Detalle de despacho" })).toBeInTheDocument();
+    expect(screen.getByText("Ana")).toBeInTheDocument();
+    expect(screen.getByText("ana@sonidovivo.cl")).toBeInTheDocument();
+    expect(screen.getByText("+56 9 1234 5678")).toBeInTheDocument();
     expect(screen.getByText("Calle Marina 123")).toBeInTheDocument();
+    expect(screen.getByText("Viña del Mar")).toBeInTheDocument();
+    expect(screen.queryByText("Perfil antiguo")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Avanzar a Preparación" }));
     expect(screen.getByRole("dialog", { name: "¿Avanzar este pedido?" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Sí, avanzar pedido" }));

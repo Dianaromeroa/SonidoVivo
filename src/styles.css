@@ -749,17 +749,57 @@
   background: radial-gradient(circle at 50% 8%, rgba(35, 116, 95, .32), transparent 37%), rgba(4, 29, 24, .7);
 }
 
-.mensajes-vendedor-layout { grid-template-columns: minmax(0, 1.4fr) minmax(290px, .9fr); }
-.lista-mensajes-operacion { display: grid; gap: 12px; }
-.mensaje-operacion-card { display: flex; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid #dce7e2; }
-.mensaje-operacion-card:last-child { border-bottom: 0; }
-.mensaje-operacion-card h3 { margin: 3px 0; color: #173f37; font-size: 1rem; }
-.mensaje-operacion-card p:not(.eyebrow), .mensaje-operacion-card small { margin: 0; color: #65746f; }
-.mensaje-operacion-card > div:last-child { display: grid; justify-items: end; align-content: start; gap: 10px; }
-.respuesta-mensaje form { display: grid; gap: 12px; }
-.respuesta-mensaje h2 { margin: 0; color: #173f37; }
-.respuesta-mensaje p { margin: 0; color: #52675f; line-height: 1.5; }
-.respuesta-mensaje textarea { display: block; width: 100%; margin-top: 6px; resize: vertical; }
+.mensajes-vendedor-layout { grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr); align-items: start; }
+.mensajes-vendedor .lista-mensajes-operacion { display: grid; gap: 11px; max-height: 650px; overflow-y: auto; padding-right: 4px; }
+.mensajes-vendedor .mensaje-operacion-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 16px; border: 1px solid #d9e8e1; border-radius: 13px; background: linear-gradient(135deg, #ffffff, #f5faf7); box-shadow: 0 4px 12px rgba(12, 65, 53, .045); }
+.mensajes-vendedor .mensaje-operacion-card:last-child { border-bottom: 1px solid #d9e8e1; }
+.mensajes-vendedor .mensaje-operacion-card > div:first-child { min-width: 0; }
+.mensajes-vendedor .mensaje-operacion-card h3 { margin: 4px 0; color: #173f37; font-size: 1rem; }
+.mensajes-vendedor .mensaje-operacion-card p:not(.eyebrow), .mensajes-vendedor .mensaje-operacion-card small { overflow-wrap: anywhere; margin: 0; color: #65746f; }
+.mensajes-vendedor .mensaje-operacion-card > div:last-child { display: grid; min-width: 118px; justify-items: end; align-content: center; gap: 10px; }
+.mensajes-vendedor .respuesta-mensaje { position: sticky; top: 94px; justify-self: end; width: 100%; max-width: 470px; padding: 22px; border-color: #c9dfd4; box-shadow: 0 9px 24px rgba(12, 65, 53, .08); }
+.mensajes-vendedor .respuesta-mensaje > div { display: grid; gap: 11px; }
+.mensajes-vendedor .respuesta-mensaje form { display: grid; gap: 12px; margin-top: 4px; padding-top: 14px; border-top: 1px solid #dce9e3; }
+.mensajes-vendedor .respuesta-mensaje h2 { margin: 0; color: #173f37; }
+.mensajes-vendedor .respuesta-mensaje p { max-width: 60ch; margin: 0; color: #52675f; line-height: 1.55; overflow-wrap: anywhere; }
+.mensajes-vendedor .respuesta-mensaje .seccion-etiqueta + p { padding: 13px 14px; border-left: 4px solid #147763; border-radius: 0 9px 9px 0; background: #edf7f2; color: #214c42; }
+.mensajes-vendedor .respuesta-mensaje textarea { display: block; width: 100%; min-height: 150px; margin-top: 6px; resize: vertical; }
+
+@media (max-width: 900px) {
+  .mensajes-vendedor .lista-mensajes-operacion { max-height: none; overflow: visible; }
+  .mensajes-vendedor .respuesta-mensaje { position: static; max-width: none; }
+}
+
+@media (max-width: 600px) {
+  .mensajes-vendedor .mensaje-operacion-card { grid-template-columns: 1fr; gap: 13px; }
+  .mensajes-vendedor .mensaje-operacion-card > div:last-child { grid-template-columns: 1fr auto; width: 100%; justify-items: stretch; align-items: center; }
+  .mensajes-vendedor .mensaje-operacion-card > div:last-child .boton { text-align: center; }
+  .mensajes-vendedor .respuesta-mensaje { padding: 18px; }
+}
+
+/* Conversaciones del cliente: cada solicitud separa claramente emisor y respuesta. */
+.mis-conversaciones { display: grid; gap: 16px; }
+.conversacion-cliente { display: grid; gap: 13px; padding: 18px; border: 1px solid #d6e6de; border-radius: 15px; background: linear-gradient(145deg, #ffffff, #f7fbf9); box-shadow: 0 5px 14px rgba(12, 65, 53, .045); }
+.conversacion-cliente-cabecera { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #deebe5; }
+.conversacion-cliente-cabecera h3 { margin: 4px 0 0; color: #173f37; font-size: 1.05rem; }
+.conversacion-cliente-cabecera small { flex: 0 0 auto; color: #687b74; font-size: .78rem; text-align: right; }
+.burbuja-mensaje, .respuesta-pendiente { display: grid; gap: 6px; max-width: min(760px, 92%); padding: 14px 16px; border-radius: 13px; }
+.burbuja-mensaje strong, .respuesta-pendiente strong { font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.burbuja-mensaje p, .respuesta-pendiente p { margin: 0; line-height: 1.58; overflow-wrap: anywhere; }
+.burbuja-cliente { justify-self: start; border: 1px solid #d7e4de; border-top-left-radius: 4px; background: #f0f5f2; color: #405851; }
+.burbuja-cliente strong { color: #627970; }
+.burbuja-sonido-vivo { justify-self: end; border: 1px solid #b7dccd; border-top-right-radius: 4px; background: #e1f3ea; color: #214b40; }
+.burbuja-sonido-vivo strong { color: #0d6d59; }
+.burbuja-sonido-vivo small { color: #5d766d; font-size: .75rem; }
+.respuesta-pendiente { justify-self: end; border: 1px dashed #c8d8d1; background: #fafcfb; color: #687b74; }
+.respuesta-pendiente strong { color: #758880; }
+
+@media (max-width: 600px) {
+  .conversacion-cliente { padding: 15px; }
+  .conversacion-cliente-cabecera { display: grid; gap: 5px; }
+  .conversacion-cliente-cabecera small { text-align: left; }
+  .burbuja-mensaje, .respuesta-pendiente { max-width: 100%; }
+}
 
 .modal-producto,
 .modal-pedido {

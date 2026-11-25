@@ -1,18 +1,26 @@
-# Sonido Vivo
+# Sonido Vivo Frontend
 
-Aplicación frontend para una tienda de instrumentos musicales, accesorios y servicios de reparación, desarrollada con **React**, **Vite** y **Bootstrap 5**.
+Frontend de Sonido Vivo, una tienda de instrumentos musicales y servicios de reparación. Está desarrollado con **React**, **Vite** y **Bootstrap 5**, y consume la API REST del backend Spring Boot.
 
-> Proyecto académico: los datos se guardan localmente para demostrar flujos de interfaz. La integración con backend se planifica como una etapa posterior.
+## Arquitectura
 
-## Funcionalidades actuales
+- **Frontend:** React 19 + Vite en `http://localhost:5173`.
+- **Backend:** Spring Boot + JWT en `http://localhost:8080`.
+- **Base de datos:** MySQL.
+- **Persistencia local:** solo sesión, token JWT y carrito temporal por cliente.
 
-- Catálogo de 51 productos con categorías, búsqueda, filtros, detalle, productos similares e imágenes WebP.
-- Carrito por cliente, control de stock, cupones y checkout simulado.
+Productos, usuarios, pedidos, mensajes de contacto, solicitudes de reparación y respuestas se almacenan y consultan mediante la API y MySQL.
+
+## Funcionalidades
+
+- Catálogo remoto con categorías, búsqueda, filtros, detalle, productos similares e imágenes WebP.
+- Carrito por cliente, control de stock, cupones y checkout conectado a la API.
 - Seguimiento de pedidos con estados: `Confirmado → Preparación → Despacho → Entregado` e historial.
-- Registro e inicio de sesión de demostración con roles de cliente, administrador y vendedor.
-- **Administración:** creación, edición y eliminación de productos; filtros, ordenamiento, inventario y avance de pedidos.
-- **Vendedor:** consulta de inventario, gestión del avance de pedidos y bandeja de mensajes de contacto/reparación con registro local de respuestas.
-- Formularios de contacto y reparación, con validaciones y persistencia local.
+- Datos de entrega históricos por pedido: nombre, correo, dirección y comuna ingresados en Checkout.
+- Registro e inicio de sesión con roles de cliente, administrador y vendedor.
+- **Administración:** creación, edición y eliminación de productos; inventario, avance de pedidos y detalle de despacho.
+- **Vendedor:** consulta de inventario, gestión de pedidos y bandeja de mensajes.
+- Formularios de contacto y reparación persistidos en backend; respuestas visibles al cliente e inmutables después de enviarse.
 - Fallback visual si una imagen de producto no puede cargarse.
 
 ## Tecnologías
@@ -33,6 +41,8 @@ npm install
 npm run dev
 ```
 
+El backend debe estar iniciado en `http://localhost:8080`. Para usar otra URL, configura `VITE_API_URL` en `.env`.
+
 ## Validación
 
 ```bash
@@ -46,16 +56,9 @@ git diff --check
 - Administrador: `admin@sonidovivo.cl` / `admin123`
 - Vendedor: `vendedor@sonidovivo.cl` / `vendedor123`
 
-Las cuentas creadas desde Registro también pueden iniciar sesión dentro del navegador donde fueron registradas.
+Las cuentas cliente se crean desde Registro.
 
 ## Datos e imágenes
 
-- El catálogo inicial se basa en la hoja **“Catálogo de Productos”** del material académico proporcionado.
 - Las imágenes se encuentran en `public/productos/`, con el ID del producto en minúsculas; por ejemplo, `GA001` usa `ga001.webp`.
-- Para restablecer la demostración, elimina las claves `sonidoVivo.*` en el almacenamiento local del navegador.
-
-## Alcance actual y siguiente etapa
-
-Esta versión usa `localStorage` exclusivamente como persistencia de demostración frontend. No incluye pago, correo, carga de archivos, notificaciones, base de datos ni backend reales.
-
-Las decisiones y tareas para migrar a backend están documentadas en [MEJORAS_FUTURAS_BACKEND.md](MEJORAS_FUTURAS_BACKEND.md).
+- Para cerrar sesión o limpiar el carrito temporal, elimina las claves `sonidoVivo.*` en el almacenamiento local del navegador.

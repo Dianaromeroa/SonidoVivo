@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
 export function rutaImagenProducto(producto) {
-  return producto.imagen || `/productos/${producto.id.toLowerCase()}.webp`;
+  const imagen = producto.imagen?.trim();
+  if (imagen) return imagen.startsWith("/") || /^https?:\/\//i.test(imagen) ? imagen : `/${imagen}`;
+  return `/productos/${String(producto.id || producto.codigo || "").toLowerCase()}.webp`;
 }
 
 export default function ImagenProducto({ producto, alt, className = "", fallbackClassName = "" }) {

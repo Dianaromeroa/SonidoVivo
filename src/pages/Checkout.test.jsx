@@ -22,6 +22,7 @@ describe("Checkout", () => {
     fireEvent.change(screen.getByLabelText("Comuna"), { target: { value: "Viña del Mar" } });
     fireEvent.click(screen.getByRole("button", { name: "Realizar compra" }));
     await waitFor(() => expect(screen.getByRole("dialog", { name: "¡Gracias por tu compra!" })).toBeInTheDocument());
+    expect(api.crearPedido).toHaveBeenCalledWith(expect.any(Array), { nombre: "Ana Música", correo: "ana@sonidovivo.cl", direccion: "Calle Marina 123", comuna: "Viña del Mar" });
     expect(screen.getByText("Compra realizada")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ver seguimiento" })).toBeInTheDocument();
   });

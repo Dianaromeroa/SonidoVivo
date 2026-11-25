@@ -10,11 +10,25 @@ const actualizarEstadoPedido = vi.fn(async () => ({ ok: true }));
 vi.mock("../context/StoreContext.jsx", () => ({
   useStore: () => ({
     productos: [{ id: "GA001", nombre: "Guitarra", categoria: "Guitarras", marca: "Yamaha", modelo: "F310", precio: 129990, stock: 8, descripcion: "Prueba" }],
-    pedidos: [{ id: "SV-000001", fecha: "2026-10-16T12:00:00.000Z", estado: "Confirmado", total: 129990, cliente: { nombre: "Ana Música", correo: "ana@sonidovivo.cl", direccion: "Calle Marina 123", comuna: "Viña del Mar" }, items: [{ id: "GA001", nombre: "Guitarra", marca: "Yamaha", modelo: "F310", precio: 129990, cantidad: 1 }] }], crearProducto, actualizarProducto, eliminarProducto, actualizarEstadoPedido,
+    pedidos: [{ id: "SV-000001", fecha: "2026-10-16T12:00:00.000Z", estado: "Confirmado", total: 129990, cliente: { nombre: "Ana Música", correo: "ana@sonidovivo.cl", telefono: "+56 9 1234 5678", direccion: "Perfil antiguo 100", comuna: "Quilpué" }, entrega: { nombre: "Ana para recepción", correo: "recepcion@sonidovivo.cl", direccion: "Calle Marina 123", comuna: "Viña del Mar" }, items: [{ id: "GA001", nombre: "Guitarra", marca: "Yamaha", modelo: "F310", precio: 129990, cantidad: 1 }] }], crearProducto, actualizarProducto, eliminarProducto, actualizarEstadoPedido,
   }),
 }));
 
 describe("Admin", () => {
+  it("mantiene el foco y el contenido al escribir en el formulario de producto", async () => {
+    render(<Admin />);
+    fireEvent.click(screen.getByRole("button", { name: /Nuevo producto/ }));
+    const formulario = within(screen.getByRole("dialog", { name: "Nuevo producto" }));
+    await waitFor(() => expect(formulario.getByRole("button", { name: "Cerrar formulario" })).toHaveFocus());
+    const codigo = formulario.getByLabelText("Código");
+    codigo.focus();
+    fireEvent.change(codigo, { target: { value: "G" } });
+    await waitFor(() => expect(codigo).toHaveFocus());
+    fireEvent.change(codigo, { target: { value: "GA" } });
+    expect(codigo).toHaveValue("GA");
+    expect(codigo).toHaveFocus();
+  });
+
   it("envía un nuevo producto con el campo de imagen reservado vacío", async () => {
     render(<Admin />);
     fireEvent.click(screen.getByRole("button", { name: /Nuevo producto/ }));
@@ -42,7 +56,14 @@ describe("Admin", () => {
     render(<Admin />);
     fireEvent.click(screen.getByRole("button", { name: "Ver detalle" }));
     expect(screen.getByRole("dialog", { name: "Detalle de despacho" })).toBeInTheDocument();
+    expect(screen.getByText("Ana Música")).toBeInTheDocument();
+    expect(screen.getByText("ana@sonidovivo.cl")).toBeInTheDocument();
+    expect(screen.getByText("+56 9 1234 5678")).toBeInTheDocument();
     expect(screen.getByText("Calle Marina 123")).toBeInTheDocument();
+    expect(screen.getByText("Viña del Mar")).toBeInTheDocument();
+    expect(screen.queryByText("Perfil antiguo 100")).not.toBeInTheDocument();
+    expect(screen.queryByText("Ana para recepción")).not.toBeInTheDocument();
+    expect(screen.queryByText("recepcion@sonidovivo.cl")).not.toBeInTheDocument();
     expect(screen.getAllByText("Guitarra").length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "Avanzar a Preparación" }));
     expect(screen.getByRole("dialog", { name: "¿Avanzar este pedido?" })).toBeInTheDocument();
