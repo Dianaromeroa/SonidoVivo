@@ -34,40 +34,59 @@ Productos, usuarios, pedidos, mensajes de contacto, solicitudes de reparación y
 
 Bootstrap ya está importado en `src/main.jsx`. Se usa junto al CSS propio para mantener el diseño actual mientras se incorporan gradualmente utilidades y componentes Bootstrap donde aporten valor pedagógico.
 
-## Ejecución integrada
+## Ejecución local
 
-El procedimiento completo está documentado en `A:\Escritorio\proyecto sonido vivo\GUIA_EJECUCION.md`. La opción recomendada utiliza MySQL en Docker, con backend Spring Boot y frontend Vite ejecutándose localmente.
+### Requisitos
 
-**Requisitos:** Docker Desktop iniciado, Java 21 o superior, Node.js y los puertos `3306`, `8080` y `5173` disponibles.
+- Node.js 20 o superior y npm.
+- El backend de Sonido Vivo disponible en `http://localhost:8080`.
+- Para ejecutar el sistema completo: Java 21 o superior, Docker Desktop iniciado y los puertos `3306`, `8080` y `5173` disponibles.
 
-Abre tres terminales de PowerShell:
+### 1. Iniciar base de datos y backend
+
+Desde la raíz del repositorio del backend, abre dos terminales de PowerShell.
+
+**Terminal 1 — MySQL**
 
 ```powershell
-# Terminal 1 — MySQL
-cd "A:\Escritorio\proyecto sonido vivo\Proyecto_sonido_vivo_backend"
 docker compose up -d mysql
 docker compose ps
+```
 
-# Terminal 2 — Backend
-cd "A:\Escritorio\proyecto sonido vivo\Proyecto_sonido_vivo_backend"
+Espera a que MySQL esté en estado `healthy` o `running`.
+
+**Terminal 2 — API Spring Boot**
+
+```powershell
 .\mvnw.cmd spring-boot:run
+```
 
-# Terminal 3 — Frontend
-cd "A:\Escritorio\proyecto sonido vivo\Proyecto_Sonido_vivo_frontend"
+La API y Swagger estarán disponibles en `http://localhost:8080` y `http://localhost:8080/swagger-ui.html`, respectivamente.
+
+> Como alternativa, desde el repositorio del backend ejecuta `./mvnw.cmd clean package` y `docker compose up --build` para levantar MySQL y la API mediante Docker.
+
+### 2. Configurar e iniciar el frontend
+
+Desde la raíz de este repositorio:
+
+```powershell
 npm install
 npm run dev
 ```
 
-Espera a que MySQL esté en estado `healthy` o `running` y abre `http://localhost:5173` cuando Vite muestre la URL local. El frontend consume por defecto `http://localhost:8080`; para usar otra dirección, crea un archivo `.env` a partir de `.env.example` y ajusta `VITE_API_URL`.
+Vite mostrará la URL local; por defecto es `http://localhost:5173`.
 
-Como alternativa, puedes ejecutar backend y MySQL con Docker desde `A:\Escritorio\proyecto sonido vivo\Proyecto_sonido_vivo_backend`:
+El frontend consume `http://localhost:8080` de forma predeterminada. Para usar otra URL, copia `.env.example` como `.env` y ajusta la variable:
 
-```powershell
-.\mvnw.cmd clean package
-docker compose up --build
+```dotenv
+VITE_API_URL=http://localhost:8080
 ```
 
-Mantén el frontend local con `npm run dev`. Detén los procesos locales con `Ctrl + C` y ejecuta `docker compose down` para apagar MySQL conservando sus datos (`docker compose down -v` también elimina la base de datos).
+### Detener servicios
+
+- Detén Vite y el backend local con `Ctrl + C` en sus respectivas terminales.
+- Desde el repositorio del backend, ejecuta `docker compose down` para apagar MySQL y conservar sus datos.
+- Usa `docker compose down -v` solo si también deseas eliminar la base de datos local.
 
 ## Validación
 
